@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agentic Office</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>DO</text></svg>">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <nav id="nv"><b>DO</b></nav>
+    <main>
+      <header>
+        <select id="org_sel" title="Switch organisation"></select>
+        <button class="btn sm" id="norg" title="Create new organisation">+ New Org</button>
+        <input id="q" placeholder="Search agent, /create-agent, or /command (Enter)">
+        <span class="sp"></span>
+        <div id="clk" title="Office clock (simulated)"><b id="clk_t">Mon 09:05</b><span id="clk_d" class="mu"></span><span id="clk_sp"></span></div>
+        <span class="pill" id="eng"><i class="dot" style="background:#16a34a"></i>Running · Simulation engine</span>
+        <button class="btn p sm" id="nt">+ New task</button>
+        <button class="btn sm" id="th" title="Toggle dark/light theme">☾</button>
+      </header>
+
+      <div id="vs">
+        <section class="v on" id="v_office">
+          <canvas id="cv"></canvas>
+          <div id="css3d"></div>
+          <div id="cinema_hud" hidden></div>
+          <div id="st"></div>
+          <div id="lbs"></div>
+          <div id="pf" hidden></div>
+          <div id="ticker" aria-live="polite"></div>
+          <div id="hud">
+            <div id="dpad" aria-label="Walk controls">
+              <button class="btn sm" data-k="q" title="Turn left">↺</button>
+              <button class="btn sm" data-k="w" title="Forward">▲</button>
+              <button class="btn sm" data-k="e" title="Turn right">↻</button>
+              <button class="btn sm" data-k="a" title="Strafe left">◀</button>
+              <button class="btn sm" data-k="s" title="Backward">▼</button>
+              <button class="btn sm" data-k="d" title="Strafe right">▶</button>
+            </div>
+            <div id="whint">WASD/Arrows: Walk · Drag: Look · Shift: Sprint · Q/E: Turn · V: View · R: Roof</div>
+            <div class="hud-bar">
+              <button class="btn sm p" id="cm_orbit" onclick="setCamMode('orbit')">Orbit</button>
+              <button class="btn sm" id="cm_3p" onclick="setCamMode('3p')">3rd Person</button>
+              <button class="btn sm" id="cm_1p" onclick="setCamMode('1p')">1st Person</button>
+              <span class="hud-sep"></span>
+              <button class="btn sm" id="roof_btn" onclick="toggleRoof()">Roof: Open</button>
+              <select id="season_sel" class="btn sm" style="padding:3px 6px" onchange="setSeason(this.value)" title="Select Season">
+                <option value="summer">☀ Summer</option>
+                <option value="monsoon">🌧 Monsoon</option>
+                <option value="winter">❄ Winter</option>
+                <option value="autumn">🍂 Autumn</option>
+              </select>
+              <button class="btn sm" onclick="openCinemaModal()" title="50-Seat Cinema & Dolby Atmos">🎬 Cinema</button>
+              <button class="btn sm" id="pad_btn" onclick="togglePad()" title="Toggle on-screen walk pad" style="display:none">Pad</button>
+            </div>
+          </div>
+          <div id="zb">
+            <button class="btn" id="zi">＋</button>
+            <button class="btn" id="zo">－</button>
+            <button class="btn" id="zl">◀</button>
+            <button class="btn" id="zq">▶</button>
+            <button class="btn" id="zr">⟲</button>
+          </div>
+        </section>
+
+        <section class="v" id="v_agents"></section>
+        <section class="v" id="v_tasks"></section>
+        <section class="v" id="v_activity"></section>
+        <section class="v" id="v_meetings"></section>
+        <section class="v" id="v_reports"></section>
+        <section class="v" id="v_prefs"></section>
+      </div>
+    </main>
+  </div>
+
+  <div id="md"><div class="mb" id="mb"></div></div>
+  <div id="toast"></div>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Application Scripts (ordered by dependency) -->
+  <script src="js/config.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/humanoid.js"></script>
+  <script src="js/theater-audio.js"></script>
+  <script src="js/office-layout.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/providers.js"></script>
+  <script src="js/agents.js"></script>
+  <script src="js/tasks-ai.js"></script>
+  <script src="js/realism.js"></script>
+  <script src="js/orgs.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/ui-modals.js"></script>
+  <script src="js/ui-views.js"></script>
+  <script src="js/ui-realism.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
